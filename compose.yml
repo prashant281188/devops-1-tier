@@ -1,0 +1,18 @@
+services:
+  task-api:
+    build: .
+    image: devops-task-api:v1
+    env_file:
+      - .env
+    ports:
+      - "${PORT}:${APP_PORT}"
+    environment:
+      - NODE_ENV=${NODE_ENV}
+    restart: unless-stopped
+    networks:
+      - dev-net
+
+networks:
+  dev-net:
+    name: devops-network
+    external: true
